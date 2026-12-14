@@ -1,0 +1,146 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>การ์ดวันเกิดทางไกล</title>
+<meta name="claude:search" content="A long-distance birthday card web page in Thai. A night sky with lanterns shows two cities joined by a glowing line, a birthday message, and a cake whose candles you tap to blow out. Like a digital greeting card.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14173a;--bg2:#1d2252;--ink:#fbf1e3;--mute:#c9c3d9;--lan:#ff9a3c;--lan2:#ffcf6b;--pink:#ff7aa2;--line:#3a4080}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,.hand{font-family:Mali,cursive;font-weight:700;letter-spacing:-.01em;line-height:1.15;margin:0}
+.hero{position:relative;height:clamp(420px,64svh,620px);overflow:hidden;background:linear-gradient(#0b0d26,#1d2252 70%,#2b2f66)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.htext{position:absolute;left:max(5vw,16px);right:max(5vw,16px);top:calc(env(safe-area-inset-top,0px) + 28px);max-width:640px}
+.htext h1{font-size:clamp(36px,6.5vw,64px);color:var(--ink)}
+.htext p{margin:.4em 0 0;color:var(--mute);font-size:18px}
+.lan{position:absolute;bottom:-60px;width:26px;height:34px;border-radius:40% 40% 30% 30%;background:radial-gradient(circle at 50% 70%,#fff3c4,var(--lan2) 35%,var(--lan) 75%);box-shadow:0 0 22px 6px rgba(255,154,60,.45);opacity:0}
+.lan.go{animation:rise var(--d,9s) ease-in forwards}
+@keyframes rise{0%{opacity:0;transform:translate(0,0)}10%{opacity:1}100%{opacity:0;transform:translate(var(--x,20px),calc(-1*min(100svh,700px)))}}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:stretch}
+.letter{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,36px)}
+.letter h2{font-size:30px;color:var(--lan2);margin-bottom:.4em}
+.letter p{margin:0 0 1em;white-space:pre-line}
+.sign{font-family:Mali,cursive;font-size:22px;color:var(--pink);text-align:right;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+@media(max-width:480px){.stat b{font-size:22px}.stat span{font-size:13px}}
+.stat{border-top:1px solid var(--line);padding-top:8px}
+.stat b{display:block;font-family:Mali,cursive;font-size:30px;color:var(--lan2);white-space:nowrap}
+.stat span{color:var(--mute);font-size:14px}
+.cakebox{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:24px}
+.cakebox h2{font-size:24px}
+.cakebox .hint{color:var(--mute);font-size:15px;margin:.3em 0 10px}
+#cake{width:100%;max-width:340px;height:auto;cursor:pointer}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scaleY(.85) skewX(4deg)}}
+.out .flame{opacity:0}.out .smoke{opacity:.7}
+.smoke{opacity:0;transition:opacity .6s}
+#wish{min-height:3.4em;margin:12px 0 0;font-family:Mali,cursive;font-size:20px;color:var(--lan2)}
+button{font:600 16px "IBM Plex Sans Thai",sans-serif;color:#2a1600;background:var(--lan2);border:0;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer}
+button:hover{background:#ffe09a}button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.flame,.lan.go{animation:none}.lan.go{opacity:.9}}
+</style>
+
+<section class="hero" id="hero" aria-label="ท้องฟ้าโคมลอยระหว่างสองเมือง">
+  <svg id="sky" aria-hidden="true"></svg>
+  <div class="htext"><h1 id="title"></h1><p id="sub"></p></div>
+</section>
+
+<section class="band"><div class="wrap grid">
+  <article class="letter">
+    <h2 id="dear"></h2>
+    <p id="msg"></p>
+    <p class="sign" id="sign"></p>
+    <div class="stats" id="stats"></div>
+  </article>
+  <div class="cakebox">
+    <h2>สุขสันต์วันเกิด 19 ปีนะ</h2>
+    <p class="hint">อธิษฐานแล้วแตะเทียนทีละเล่มเพื่อเป่า</p>
+    <svg id="cake" viewBox="0 0 300 230" role="img" aria-label="เค้กวันเกิดพร้อมเทียน 19 เล่ม"></svg>
+    <p id="wish" aria-live="polite"></p>
+    <button id="again" type="button" hidden>จุดเทียนใหม่</button>
+  </div>
+</div></section>
+
+<script>
+{
+const D={
+  to:"ลิ",
+  from:"เรา",
+  me:"",
+  you:"",
+  km:null,
+  since:"2025-03-09",
+  age:19,
+  candles:19,
+  msg:"เราอยู่กันมานานแล้วนะลิปีนี้ก็ขอให้เราอยู่ด้วยกันยาวๆเลยนะครับ",
+  wish:"ขอให้ลิอยู่กับเราตลอดไปเลย"
+};
+const $=id=>document.getElementById(id);
+$("title").textContent="สุขสันต์วันเกิดนะ "+D.to;
+$("sub").textContent=(D.me&&D.you)
+  ? "จาก"+D.me+"ถึง"+D.you+(D.km!=null?" ส่งโคมลอยไปไกล "+D.km+" กิโลเมตร":"")
+  : "ส่งโคมลอยลอยข้ามฟ้าไปหา"+D.to+"ในวันเกิดครบ "+D.age+" ปี";
+$("dear").textContent="ถึง "+D.to;
+$("msg").textContent=D.msg;
+$("sign").textContent="จาก "+D.from;
+const days=Math.max(0,Math.floor((new Date()-new Date(D.since+"T00:00:00"))/864e5));
+const distStat=D.km!=null?D.km+" กม.":"—";
+$("stats").innerHTML=[
+  [days.toLocaleString("th-TH")+" วัน","ที่เป็นแฟนกัน"],
+  [distStat,"ระยะทางระหว่างเรา"],
+  ["0 กม.","ระยะทางของใจ"]
+].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+
+const sky=$("sky"),hero=$("hero");
+const town=(x,base,w,seed)=>{let s=seed,o="";const r=()=>(s=s*16807%2147483647)/2147483647;let cx=x-w/2;
+  while(cx<x+w/2){const bw=14+r()*22,bh=20+r()*60;o+=`<rect x="${cx}" y="${base-bh}" width="${bw}" height="${bh}" fill="#0d0f2b"/>`;
+    for(let k=0;k<3;k++)if(r()>.45)o+=`<rect x="${cx+3+r()*(bw-8)}" y="${base-bh+6+r()*(bh-14)}" width="3" height="4" fill="#ffcf6b" opacity=".85"/>`;cx+=bw+2}return o};
+const drawSky=()=>{const W=hero.clientWidth,H=hero.clientHeight,base=H-40,narrow=W<560;
+  let s=7,o="";const r=()=>(s=s*16807%2147483647)/2147483647;
+  for(let k=0;k<90;k++)o+=`<circle cx="${r()*W}" cy="${r()*H*.75}" r="${r()*1.4+.3}" fill="#fff" opacity="${.3+r()*.6}"/>`;
+  o+=`<path d="M0 ${base-30} Q ${W*.25} ${base-80} ${W*.5} ${base-35} T ${W} ${base-50} V ${H} H 0Z" fill="#232863"/>`;
+  const ax=W*(narrow?.18:.14),bx=W*(narrow?.82:.86),top=narrow?H*.52:H*.42;
+  o+=town(ax,base,narrow?90:150,11)+town(bx,base,narrow?90:150,23);
+  o+=`<rect x="0" y="${base}" width="${W}" height="${H-base}" fill="#0b0d26"/>`;
+  const p=`M ${ax} ${base-70} Q ${W/2} ${top-H*.25} ${bx} ${base-70}`;
+  o+=`<path d="${p}" fill="none" stroke="#ffcf6b" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round" opacity=".9"/>`;
+  o+=`<path id="route" d="${p}" fill="none"/>`;
+  o+=`<g><circle r="9" fill="#ff9a3c" opacity=".35"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle><rect x="-6" y="-8" width="12" height="15" rx="4" fill="#ffcf6b"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></rect></g>`;
+  const lab=(x,t,a)=>t?`<text x="${x}" y="${base+26}" text-anchor="${a}" font-family="Mali" font-size="15" fill="#fbf1e3">${t}</text>`:"";
+  o+=lab(Math.max(12,ax-40),D.me,"start")+lab(Math.min(W-12,bx+40),D.you,"end");
+  if(D.km!=null){
+    o+=`<text x="${W/2}" y="${((base-70)+(top-H*.25))/2-16}" text-anchor="middle" font-family="Mali" font-size="${narrow?18:22}" fill="#ffcf6b" style="paint-order:stroke;stroke:#14173a;stroke-width:4px">${D.km} กม.</text>`;
+  }
+  sky.innerHTML=o};
+const ro=new ResizeObserver(drawSky);ro.observe(hero);
+
+const lanterns=n=>{for(let k=0;k<n;k++){const l=document.createElement("div");l.className="lan";
+  l.style.left=(5+Math.random()*90)+"%";l.style.setProperty("--d",(7+Math.random()*6)+"s");l.style.setProperty("--x",(Math.random()*80-40)+"px");
+  l.style.animationDelay=(Math.random()*3)+"s";hero.appendChild(l);requestAnimationFrame(()=>l.classList.add("go"));setTimeout(()=>l.remove(),17000)}};
+
+const cake=$("cake");
+const buildCake=()=>{const n=D.candles,startX=32,endX=268,gap=(endX-startX)/(n+1),cw=Math.min(10,Math.max(5,gap*.65));
+  let o=`<ellipse cx="150" cy="212" rx="135" ry="12" fill="#0b0d26"/>
+  <rect x="24" y="120" width="252" height="90" rx="14" fill="#f6d7c3"/><rect x="24" y="120" width="252" height="30" rx="14" fill="#ff7aa2"/>
+  <path d="M24 140 q21 22 42 0 q21 22 42 0 q21 22 42 0 q21 22 42 0 q21 22 42 0 q21 22 34 0 v-10 h-252z" fill="#ff7aa2"/>
+  <rect x="24" y="180" width="252" height="6" fill="#ffcf6b"/>`;
+  for(let k=1;k<=n;k++){const x=startX+gap*k;o+=`<g class="cand" data-k="${k}" tabindex="0" role="button" aria-label="เทียนเล่มที่ ${k}">
+    <rect x="${x-Math.max(8,gap/2)}" y="40" width="${Math.max(16,gap)}" height="84" fill="transparent"/>
+    <rect x="${x-cw/2}" y="82" width="${cw}" height="40" rx="2.5" fill="${k%2?"#9fd8ff":"#fff3c4"}"/>
+    <path class="flame" d="M${x} 56 q${Math.max(5,cw*.75)} 12 0 22 q-${Math.max(5,cw*.75)} -10 0 -22z" fill="#ffb23c"/>
+    <path class="smoke" d="M${x} 76 q-5 -10 0 -18 q5 -8 0 -18" stroke="#c9c3d9" stroke-width="1.8" fill="none"/></g>`}
+  cake.innerHTML=o;$("wish").textContent="";$("again").hidden=true};
+const blow=g=>{if(!g||g.classList.contains("out"))return;g.classList.add("out");
+  if(cake.querySelectorAll(".cand:not(.out)").length===0){$("wish").textContent=D.wish;$("again").hidden=false;lanterns(14)}};
+cake.addEventListener("click",e=>blow(e.target.closest(".cand")));
+cake.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();blow(e.target.closest(".cand"))}});
+$("again").addEventListener("click",buildCake);
+buildCake();setTimeout(()=>lanterns(6),600);
+}
+</script>
+
+</body></html>
