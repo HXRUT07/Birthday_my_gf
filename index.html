@@ -38,8 +38,11 @@ h1,h2,.hand{font-family:Mali,cursive;font-weight:700;letter-spacing:-.01em;line-
 .out .flame{opacity:0}.out .smoke{opacity:.7}
 .smoke{opacity:0;transition:opacity .6s}
 #wish{min-height:3.4em;margin:12px 0 0;font-family:Mali,cursive;font-size:20px;color:var(--lan2)}
+.cake-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px}
 button{font:600 16px "IBM Plex Sans Thai",sans-serif;color:#2a1600;background:var(--lan2);border:0;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer}
 button:hover{background:#ffe09a}button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+button.sec{color:var(--ink);background:#2b316e;border:1px solid var(--line)}
+button.sec:hover{background:#363d86}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.flame,.lan.go{animation:none}.lan.go{opacity:.9}}
 </style>
@@ -58,10 +61,13 @@ button:hover{background:#ffe09a}button:focus-visible{outline:3px solid var(--pin
   </article>
   <div class="cakebox">
     <h2>สุขสันต์วันเกิด 19 ปีนะ</h2>
-    <p class="hint">อธิษฐานแล้วแตะเทียนทีละเล่มเพื่อเป่า</p>
+    <p class="hint">อธิษฐานแล้วแตะเทียนทีละเล่ม หรือกดปุ่มเป่าทีเดียวเลย</p>
     <svg id="cake" viewBox="0 0 300 230" role="img" aria-label="เค้กวันเกิดพร้อมเทียน 19 เล่ม"></svg>
     <p id="wish" aria-live="polite"></p>
-    <button id="again" type="button" hidden>จุดเทียนใหม่</button>
+    <div class="cake-actions">
+      <button id="blow-all" type="button">เป่าเทียนทั้งหมด</button>
+      <button id="again" class="sec" type="button" hidden>จุดเทียนใหม่</button>
+    </div>
   </div>
 </div></section>
 
@@ -70,13 +76,13 @@ button:hover{background:#ffe09a}button:focus-visible{outline:3px solid var(--pin
 const D={
   to:"ลิ",
   from:"เรา",
-  me:"",
-  you:"",
-  km:null,
+  me:"เชียงใหม่",
+  you:"กรุงเทพ",
+  km:585,
   since:"2025-03-09",
   age:19,
   candles:19,
-  msg:"เราอยู่กันมานานแล้วนะลิปีนี้ก็ขอให้เราอยู่ด้วยกันยาวๆเลยนะครับ",
+  msg:"เราอยู่กันมานานแล้วนะลิปีนี้ก็ขอให้เราอยู่ด้วยกันยาวๆเลยนะครับ\n\nขอบคุณที่เข้ามาเป็นความสบายใจให้กันเสมอมา ไม่ว่าจะอยู่ไกลกันแค่ไหน หรือในวันที่เหนื่อยล้าแค่ไหน การได้คุยกัน ได้คอยเล่าเรื่องเล็กๆ น้อยๆ ให้กันฟังในแต่ละวัน ก็ทำให้ระยะทางหลายร้อยกิโลเมตรดูเล็กลงไปเลย\n\nวันเกิดครบ 19 ปีของลิในปีนี้ ขอให้ลิมีความสุขมากๆ ยิ้มได้กว้างๆ ในทุกๆ วัน ขอให้ทุกสิ่งที่ตั้งใจไว้สมหวัง สุขภาพแข็งแรง หลับฝันดีในทุกคืน และไม่ต้องแบกรับอะไรไว้คนเดียวจนเกินไปนะ ไม่ว่าวันข้างหน้าจะเป็นยังไง จะมีเราคอยอยู่ข้างๆ และคอยซัพพอร์ตลิเสมอเลย",
   wish:"ขอให้ลิอยู่กับเราตลอดไปเลย"
 };
 const $=id=>document.getElementById(id);
@@ -88,7 +94,7 @@ $("dear").textContent="ถึง "+D.to;
 $("msg").textContent=D.msg;
 $("sign").textContent="จาก "+D.from;
 const days=Math.max(0,Math.floor((new Date()-new Date(D.since+"T00:00:00"))/864e5));
-const distStat=D.km!=null?D.km+" กม.":"—";
+const distStat=D.km!=null?D.km+" กม.":"ไม่ระบุ";
 $("stats").innerHTML=[
   [days.toLocaleString("th-TH")+" วัน","ที่เป็นแฟนกัน"],
   [distStat,"ระยะทางระหว่างเรา"],
@@ -123,6 +129,12 @@ const lanterns=n=>{for(let k=0;k<n;k++){const l=document.createElement("div");l.
   l.style.animationDelay=(Math.random()*3)+"s";hero.appendChild(l);requestAnimationFrame(()=>l.classList.add("go"));setTimeout(()=>l.remove(),17000)}};
 
 const cake=$("cake");
+const finishBlow=()=>{
+  $("wish").textContent=D.wish;
+  $("blow-all").hidden=true;
+  $("again").hidden=false;
+  lanterns(14);
+};
 const buildCake=()=>{const n=D.candles,startX=32,endX=268,gap=(endX-startX)/(n+1),cw=Math.min(10,Math.max(5,gap*.65));
   let o=`<ellipse cx="150" cy="212" rx="135" ry="12" fill="#0b0d26"/>
   <rect x="24" y="120" width="252" height="90" rx="14" fill="#f6d7c3"/><rect x="24" y="120" width="252" height="30" rx="14" fill="#ff7aa2"/>
@@ -133,11 +145,18 @@ const buildCake=()=>{const n=D.candles,startX=32,endX=268,gap=(endX-startX)/(n+1
     <rect x="${x-cw/2}" y="82" width="${cw}" height="40" rx="2.5" fill="${k%2?"#9fd8ff":"#fff3c4"}"/>
     <path class="flame" d="M${x} 56 q${Math.max(5,cw*.75)} 12 0 22 q-${Math.max(5,cw*.75)} -10 0 -22z" fill="#ffb23c"/>
     <path class="smoke" d="M${x} 76 q-5 -10 0 -18 q5 -8 0 -18" stroke="#c9c3d9" stroke-width="1.8" fill="none"/></g>`}
-  cake.innerHTML=o;$("wish").textContent="";$("again").hidden=true};
+  cake.innerHTML=o;$("wish").textContent="";$("blow-all").hidden=false;$("again").hidden=true};
 const blow=g=>{if(!g||g.classList.contains("out"))return;g.classList.add("out");
-  if(cake.querySelectorAll(".cand:not(.out)").length===0){$("wish").textContent=D.wish;$("again").hidden=false;lanterns(14)}};
+  if(cake.querySelectorAll(".cand:not(.out)").length===0){finishBlow()}};
+const blowAll=()=>{
+  const rem=[...cake.querySelectorAll(".cand:not(.out)")];
+  if(!rem.length)return;
+  rem.forEach((g,idx)=>setTimeout(()=>g.classList.add("out"),idx*35));
+  setTimeout(finishBlow,rem.length*35+120);
+};
 cake.addEventListener("click",e=>blow(e.target.closest(".cand")));
 cake.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();blow(e.target.closest(".cand"))}});
+$("blow-all").addEventListener("click",blowAll);
 $("again").addEventListener("click",buildCake);
 buildCake();setTimeout(()=>lanterns(6),600);
 }
